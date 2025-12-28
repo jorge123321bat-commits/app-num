@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumerAI — Analytical Intelligence 2025-2026</title>
+    
+    <!-- CDNs OBRIGATÓRIOS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Externos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Bar & Mode Switch -->
+    <div class="top-bar">
+        <div class="mode-switch-container">
+            <span class="mode-label">Pessoal</span>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle" onchange="toggleAppMode()">
+                <span class="slider round"></span>
+            </label>
+            <span class="mode-label">Empresarial</span>
+        </div>
+        <div class="controls">
+            <button class="icon-btn" onclick="toggleTheme()" title="Alternar Tema"><i class="fas fa-moon"></i></button>
+            <button class="icon-btn" onclick="shareResults()" title="Compartilhar WhatsApp"><i class="fab fa-whatsapp"></i></button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-main">NumerAI</span>
+            <span class="logo-sub">Analytical Intelligence</span>
+        </div>
+        <h2 id="headerSlogan">"Transformando dados pitagóricos em indicadores de autoconhecimento e evolução pessoal"</h2>
+    </header>
+
+    <div class="card main-form">
+        <div class="form-group">
+            <label for="fullName"><i class="fas fa-user-tie"></i> Nome Completo</label>
+            <input type="text" id="fullName" placeholder="Ex: João Silva Santos" required>
+        </div>
+
+        <!-- Campos Modo Empresarial -->
+        <div id="businessFields" style="display:none;">
+            <div class="form-group">
+                <label for="jobRole"><i class="fas fa-briefcase"></i> Departamento / Vaga</label>
+                <select id="jobRole" class="form-select">
+                    <option value="comercial">Comercial / Vendas</option>
+                    <option value="financeiro">Financeiro / Processos</option>
+                    <option value="lideranca">Liderança / Gestão</option>
+                    <option value="rh">RH / Atendimento</option>
+                    <option value="criacao">Criação / Inovação</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="jobDesc"><i class="fas fa-align-left"></i> Descrição das Atribuições (Opcional)</label>
+                <textarea id="jobDesc" placeholder="Descreva as principais tarefas da vaga para um cruzamento de dados mais preciso..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="birthDate"><i class="fas fa-calendar-alt"></i> Nascimento</label>
+                <input type="date" id="birthDate" required>
+            </div>
+            <div class="form-group">
+                <label for="refYear"><i class="fas fa-clock"></i> Ano de Referência</label>
+                <select id="refYear" class="form-select">
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="runAnalysis()">Ativar Inteligência Analítica</button>
+    </div>
+
+    <!-- Dashboard Executivo / Pessoal -->
+    <div id="dashboard-container"></div>
+
+    <!-- Resultados -->
+    <div id="results"></div>
+
+    <!-- Botão Exportar (Apenas Empresarial) -->
+    <div id="exportContainer" style="display:none; text-align: center; margin-bottom: 30px;">
+        <button class="btn-export" onclick="exportDossie()">
+            <i class="fas fa-file-pdf"></i> Exportar Dossiê Estratégico
+        </button>
+    </div>
+
+    <!-- Histórico -->
+    <div class="card" id="historyCard" style="display:none;">
+        <h3 class="gold-title"><i class="fas fa-history"></i> Histórico de Análises</h3>
+        <div id="historyList"></div>
+    </div>
+
+    <footer>
+        NumerAI — Analytical Intelligence © 2025-2026<br>
+        Sua bússola para decisões de alto impacto.
+    </footer>
+</div>
+
+<!-- Scripts Externos -->
+<script src="script.js"></script>
+
+</body>
+</html>
